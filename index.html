@@ -332,6 +332,149 @@ header::before{
   letter-spacing:0.06em;
 }
 
+/* PROJECT CASE STUDY */
+.case-study{
+  border-bottom:1px solid #1a1a1a;
+  position:relative;
+  z-index:1;
+}
+.case-study-header{
+  padding:4rem 6vw 2rem;
+}
+.case-study-meta{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.2em;
+  color:var(--copper);
+  text-transform:uppercase;
+  margin-bottom:0.75rem;
+}
+.case-study-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,6vw,72px);
+  letter-spacing:0.03em;
+  line-height:1;
+  color:var(--text);
+  margin-bottom:1rem;
+}
+.case-study-sub{
+  font-size:15px;
+  font-weight:300;
+  color:var(--muted);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.case-study-stats{
+  display:flex;
+  gap:3rem;
+  flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.cs-stat{
+  text-align:left;
+}
+.cs-stat-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;
+  color:var(--copper);
+  line-height:1;
+  margin-bottom:2px;
+}
+.cs-stat-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.case-study-body{
+  padding:0 6vw 3rem;
+}
+.case-study-desc{
+  font-size:16px;
+  font-weight:300;
+  color:#aaa;
+  line-height:1.7;
+  max-width:720px;
+  margin-bottom:2rem;
+}
+.case-study-highlights{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:2.5rem;
+}
+.case-study-highlights li{
+  font-size:14px;
+  font-weight:400;
+  color:#999;
+  padding-left:20px;
+  position:relative;
+  line-height:1.5;
+}
+.case-study-highlights li::before{
+  content:'';
+  position:absolute;
+  left:0;top:8px;
+  width:8px;height:1px;
+  background:var(--copper);
+}
+
+/* PHOTO GRID */
+.photo-grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:#111;
+}
+.photo-grid-3{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:2px;
+  background:#111;
+}
+.photo-cell{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:4/3;
+}
+.photo-cell img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.4s ease;
+}
+.photo-cell:hover img{transform:scale(1.03);}
+.photo-cell-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);
+  pointer-events:none;
+}
+.photo-cell-label{
+  position:absolute;
+  bottom:1.25rem;
+  left:1.25rem;
+  right:1.25rem;
+}
+.photo-cell-tag{
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.15em;
+  color:var(--copper);
+  text-transform:uppercase;
+  margin-bottom:3px;
+}
+.photo-cell-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;
+  color:#fff;
+  letter-spacing:0.05em;
+  line-height:1.1;
+}
+
 /* SKILLS */
 .skills-grid{
   display:grid;
@@ -477,6 +620,12 @@ footer::before{
   .hero-name{font-size:clamp(60px,18vw,120px);}
   .hero-bg-text{display:none;}
   .edu-card{flex-direction:column;}
+  .photo-grid-3{grid-template-columns:1fr 1fr;}
+  .photo-grid-2{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .photo-grid-3{grid-template-columns:1fr;}
+  .case-study-stats{gap:1.5rem;}
 }
 </style>
 </head>
@@ -485,16 +634,15 @@ footer::before{
 <!-- HERO -->
 <header>
   <div class="hero-bg-text">GRZ</div>
-  <div class="hero-tag">// Off-Road · Motorsport · Fabrication</div>
-  <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:0.5rem;">
-    <h1 class="hero-name" style="margin-bottom:0;display:flex;align-items:center;gap:1rem;"><img src="grzlogo.png" alt="GRZ Engineering Logo" style="width:80px;height:auto;filter:invert(1) brightness(0.85);opacity:0.9;flex-shrink:0;vertical-align:middle;"/>Gerardo<br/><span>Ruiz</span> Zendejas</h1>
-  </div>
+  <div class="hero-tag">// Concept. Design. Validate. Build.</div>
+  <h1 class="hero-name">Gerardo<br/><span>Ruiz</span> Zendejas</h1>
   <div class="hero-title">Design Engineer &nbsp;·&nbsp; CAD / CAM / FEA &nbsp;·&nbsp; Vehicle Development</div>
   <div class="hero-chips">
     <span class="chip">SolidWorks</span>
     <span class="chip">CNC Machining</span>
     <span class="chip">Carbon Fiber</span>
     <span class="chip">FEA</span>
+    <span class="chip">Flow Simulation</span>
     <span class="chip">Suspension Design</span>
     <span class="chip">EFI Tuning</span>
     <span class="chip">3D Scanning</span>
@@ -520,7 +668,7 @@ footer::before{
     <div>
       <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">// Project 01</div>
       <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,52px);color:#fff;letter-spacing:0.04em;line-height:1;">1965 Ford Mustang</div>
-      <div style="font-size:14px;font-weight:300;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Rotisserie Restoration · Custom Fabrication · All Done By Me</div>
+      <div style="font-size:14px;font-weight:300;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Full Restoration · Supercharged · Custom EPS · Fabricated</div>
     </div>
     <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
       <div style="text-align:center;">
@@ -528,8 +676,8 @@ footer::before{
         <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">CU IN STROKER</div>
       </div>
       <div style="text-align:center;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">B&M</div>
-        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">ROOTS STYLE BLOWER</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">174</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">WHIPPLE S/C</div>
       </div>
       <div style="text-align:center;">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">EPS</div>
@@ -543,108 +691,53 @@ footer::before{
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="stat"><div class="stat-val">2.5</div><div class="stat-label">Years at<br/>Honda Racing Corp</div></div>
-  <div class="stat"><div class="stat-val">ENG</div><div class="stat-label">Engine<br/>Development</div></div>
-  <div class="stat"><div class="stat-val" style="font-size:36px;">3&4</div><div class="stat-label">Axis CNC<br/>Machining</div></div>
-  <div class="stat"><div class="stat-val">3</div><div class="stat-label">Associate<br/>Degrees</div></div>
+  <div class="stat">
+    <div class="stat-val">2.5</div>
+    <div class="stat-label">Years at<br/>Honda Racing Corp</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">ENG</div>
+    <div class="stat-label">Engine<br/>Development</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">4</div>
+    <div class="stat-label">Axis CNC<br/>Machining</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">3</div>
+    <div class="stat-label">Associate<br/>Degrees</div>
+  </div>
 </div>
 
 <div class="copper-line"></div>
 
 <!-- FABRICATION GALLERY -->
 <section class="section" style="padding-top:4rem;padding-bottom:0;">
-  <div class="section-label">// Design Engineering · Prototype to Production</div>
-  <div class="section-title">Concept. Design. Validate. Build.</div>
+  <div class="section-label">// Fabrication Work</div>
+  <div class="section-title">Made By Hand</div>
 </section>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111;position:relative;z-index:1;">
   <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
-    <img src="fab1.jpg" alt="GRZ branded orange suspension bracket on carbon fiber" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+    <img src="fab1.jpg" alt="GRZ branded orange suspension bracket on carbon fiber"
+      style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;"/>
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);pointer-events:none;"></div>
     <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">CNC Produced · Welded · FEA Validated</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">GRZ Trans-Am Style Firewall Support</div>
-      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">1964–70 Mustang · CNC produced · Welded together · FEA validated</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">Suspension Component</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">GRZ Branded Bracket Assembly</div>
+      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">Powder coated · Rod end joints · Custom designed & fabricated</div>
     </div>
   </div>
   <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
-    <img src="fab2.jpg" alt="CNC machined aluminum billet EPS bracket on carbon fiber" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+    <img src="fab2.jpg" alt="CNC machined aluminum billet bracket on carbon fiber"
+      style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;"/>
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);pointer-events:none;"></div>
     <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">Electric Power Steering · Modern Tech Classic Ride</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">FEA Validated Electric Power Steering Bracket</div>
-      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">1964–68 Mustang · Modern tech · Classic ride · FEA validated</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">CNC Machined</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">Billet Aluminum Bracket</div>
+      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">GRZ logo engraved · 3-axis CNC · CAD to production</div>
     </div>
   </div>
 </div>
-
-<!-- HRC PHOTO -->
-<div style="position:relative;width:100%;height:90vh;overflow:hidden;z-index:1;">
-  <img src="hrc.jpg" alt="Gerardo at Honda Racing Corporation with Hoonigan Ridgeline"
-    style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;"/>
-  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,0.3) 0%,transparent 25%,transparent 50%,rgba(8,8,8,0.97) 100%);"></div>
-  <div style="position:absolute;bottom:2.5rem;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
-    <div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">// Honda Racing Corporation · Santa Clarita, CA</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,56px);color:#fff;letter-spacing:0.04em;line-height:1;">HRC · Hoonigan Ridgeline Project</div>
-      <div style="font-size:14px;font-weight:300;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-top:6px;">Engineering Technician · Performance Tune Development · 2.5 Years</div>
-    </div>
-    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
-      <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">HPD</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">HONDA RACING</div></div>
-      <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">2.5</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">YEARS ON SITE</div></div>
-      <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">PRO</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">MOTORSPORT ENG.</div></div>
-    </div>
-  </div>
-</div>
-<div class="copper-line"></div>
-
-<!-- DETAIL SHOTS -->
-<section class="section">
-  <div class="section-label">// Installed & Validated · 1965 Mustang</div>
-  <div class="section-title">Engineered. Installed. Proven.</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a1a;border:1px solid #1a1a1a;">
-
-    <div style="background:var(--dark2);">
-      <div style="position:relative;height:500px;overflow:hidden;">
-        <img src="transam.jpg" alt="Trans-Am firewall support installed with Wilwood master cylinder"
-          style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;"/>
-        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(8,8,8,0.95) 100%);"></div>
-      </div>
-      <div style="padding:1.5rem 2rem 2rem;">
-        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">CNC Produced · Welded · FEA Validated</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);letter-spacing:0.05em;margin-bottom:6px;">GRZ Trans-Am Firewall Support — Installed</div>
-        <div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:1rem;">Trans-Am style engine bay support CNC produced, welded, and FEA validated — shown here installed in the 1965 Mustang alongside a Wilwood master cylinder and GRZ fabricated brackets.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;">
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">CNC Produced</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">Welded</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">FEA Validated</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">1965 Mustang</span>
-        </div>
-      </div>
-    </div>
-
-    <div style="background:var(--dark2);">
-      <div style="position:relative;height:500px;overflow:hidden;">
-        <img src="eps.jpg" alt="Custom electric power steering unit installed in 1965 Mustang"
-          style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;"/>
-        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(8,8,8,0.95) 100%);"></div>
-      </div>
-      <div style="padding:1.5rem 2rem 2rem;">
-        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">Custom Designed · GPS Assist · Installed</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);letter-spacing:0.05em;margin-bottom:6px;">Electric Power Steering — Installed</div>
-        <div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:1rem;">Nissan EPS unit integrated into the 1965 Mustang using a fully custom GRZ-designed and CNC-machined bracket. GPS-based assist control — modern technology seamlessly integrated into a classic platform.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;">
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">Custom EPS Bracket</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">GPS Assist Control</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">CNC Machined</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#666;">1965 Mustang</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- 4RUNNER -->
 <div style="position:relative;width:100%;height:60vh;overflow:hidden;z-index:1;">
   <img src="4runner.jpeg" alt="2000 Toyota 4Runner — GRZ Engineering Off-Road Build"
     style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;"/>
@@ -656,40 +749,173 @@ footer::before{
       <div style="font-size:14px;font-weight:300;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Off-Road Suspension · Custom Bumper · Geometry Tuning · Custom Lighting</div>
     </div>
     <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
-      <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">4WD</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">OFF-ROAD BUILT</div></div>
-      <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">SUS</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">SUSPENSION DESIGN</div></div>
-      <div style="text-align:center;"><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">CNC</div><div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">CUSTOM BRACKETS</div></div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">4WD</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">OFF-ROAD BUILT</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">EPS</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">SUSPENSION DESIGN</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">CNC</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">CUSTOM BRACKETS</div>
+      </div>
     </div>
   </div>
 </div>
+
 <div class="copper-line"></div>
 
-<!-- HEADLIGHTS + 4RUNNER DETAIL -->
-<section class="section" style="padding-bottom:0;">
-  <div class="section-label">// 2000 Toyota 4Runner · Custom Lighting</div>
-  <div class="section-title">Built For The Terrain</div>
-</section>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111;position:relative;z-index:1;">
-  <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
-    <img src="headlights.jpg" alt="Custom retrofitted off-road headlights"
-      style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"/>
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.9) 0%,transparent 55%);pointer-events:none;"></div>
-    <div style="position:absolute;top:1rem;right:1rem;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:var(--copper);background:rgba(8,8,8,0.7);padding:4px 10px;border:1px solid var(--copper-dark);">IN PROGRESS</div>
-    <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">Custom Lighting · Off-Road Only</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">Custom Retrofitted Off-Road Headlights</div>
-      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">Projector housings · Custom shrouds · Integrated controller · Extreme terrain</div>
+<!-- ===== NEW: RR SILVER SHADOW CASE STUDY ===== -->
+<div class="case-study">
+  <div class="case-study-header">
+    <div class="case-study-meta">// Project 03 · EFI Adaptation</div>
+    <div class="case-study-title">1976 Rolls Royce Silver Shadow</div>
+    <div class="case-study-sub">Dynamic EFI Adaptation Plate · Holley Sniper 2-Barrel · SolidWorks Flow Sim Validated</div>
+    <div class="case-study-stats">
+      <div class="cs-stat">
+        <div class="cs-stat-val">159</div>
+        <div class="cs-stat-label">m/s Peak<br/>Flow Velocity</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-val">CFD</div>
+        <div class="cs-stat-label">SolidWorks<br/>Flow Simulation</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-val">CNC</div>
+        <div class="cs-stat-label">Billet Aluminum<br/>Surface Lapped</div>
+      </div>
     </div>
   </div>
-  <div style="background:var(--dark2);display:flex;flex-direction:column;justify-content:center;padding:2rem;">
-    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:8px;">4Runner · Custom Engineering</div>
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--text);letter-spacing:0.05em;margin-bottom:1rem;line-height:1.1;">Off-Road Suspension & Custom Fabrication</div>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
-      <li style="font-size:13px;font-weight:300;color:#aaa;padding-left:14px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--copper);display:block;"></span>Full off-road suspension design and geometry tuning</li>
-      <li style="font-size:13px;font-weight:300;color:#aaa;padding-left:14px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--copper);display:block;"></span>Custom CNC brackets and mounting solutions</li>
-      <li style="font-size:13px;font-weight:300;color:#aaa;padding-left:14px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--copper);display:block;"></span>Traction optimization for extreme terrain</li>
-      <li style="font-size:13px;font-weight:300;color:#aaa;padding-left:14px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--copper);display:block;"></span>Custom retrofitted projector headlights — off-road only</li>
+  <div class="case-study-body">
+    <p class="case-study-desc">Custom CNC machined aluminum adapter plate allowing a Holley Sniper 2-barrel EFI unit to mount on the original 1976 Rolls Royce Silver Shadow V8 intake manifold. The original intake geometry presented a non-standard bolt pattern and sealing surface requiring a precision intermediate plate designed from scratch.</p>
+    <ul class="case-study-highlights">
+      <li>Full SolidWorks Flow Simulation validated at iteration 57, mapping velocity trajectories up to 159 m/s through the adaptation geometry</li>
+      <li>Two plates machined: prototype run followed by final production piece</li>
+      <li>Mating surfaces lapped on a granite surface plate for flatness and positive seal — no gasket distortion</li>
+      <li>Holley Sniper 2-barrel EFI mounted and operational on the RR V8 intake</li>
+      <li>Every component inspected before installation — parts that go on running engines get treated accordingly</li>
     </ul>
+  </div>
+  <div class="photo-grid-3">
+    <div class="photo-cell">
+      <img src="rr_flowsim.jpg" alt="SolidWorks Flow Simulation — RR Sniper Adaptation velocity analysis"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">Flow Simulation</div>
+        <div class="photo-cell-name">CFD — 159 m/s Peak</div>
+      </div>
+    </div>
+    <div class="photo-cell">
+      <img src="rr_plates.jpg" alt="Two CNC machined adapter plates with Holley Sniper unit"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">CNC Machined</div>
+        <div class="photo-cell-name">Prototype + Final Plate</div>
+      </div>
+    </div>
+    <div class="photo-cell">
+      <img src="rr_installed.jpg" alt="Holley Sniper installed on Rolls Royce intake"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">Installed</div>
+        <div class="photo-cell-name">Sniper on RR V8</div>
+      </div>
+    </div>
+    <div class="photo-cell">
+      <img src="rr_bolted.jpg" alt="Adapter plate bolted to intake manifold"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">Surface Lapped</div>
+        <div class="photo-cell-name">Zero-Gap Seal</div>
+      </div>
+    </div>
+    <div class="photo-cell">
+      <img src="rr_heattint.jpg" alt="Finished adapter with heat tint"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">Finished Part</div>
+        <div class="photo-cell-name">Heat Tint — Beauty Shot</div>
+      </div>
+    </div>
+    <div class="photo-cell">
+      <img src="rr_cnc.jpg" alt="CNC machining the adapter plate with GRZ logo on spoilboard"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">In Production</div>
+        <div class="photo-cell-name">CAM to Cut</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="copper-line"></div>
+
+<!-- ===== NEW: PULLEY CAGE CASE STUDY ===== -->
+<div class="case-study">
+  <div class="case-study-header">
+    <div class="case-study-meta">// Project 04 · Supercharger System</div>
+    <div class="case-study-title">Supercharger Pulley Cage</div>
+    <div class="case-study-sub">B&M Roots Blower · Crumple Zone Design · CNC Polished Aluminum · Race Car</div>
+    <div class="case-study-stats">
+      <div class="cs-stat">
+        <div class="cs-stat-val">B&M</div>
+        <div class="cs-stat-label">Roots<br/>Supercharger</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-val">10PK</div>
+        <div class="cs-stat-label">Micro-V Belt<br/>Multi-Rib</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-val">FEA</div>
+        <div class="cs-stat-label">Crumple Zone<br/>Validated</div>
+      </div>
+    </div>
+  </div>
+  <div class="case-study-body">
+    <p class="case-study-desc">CNC machined polished aluminum pulley cage for the B&M roots supercharger on Gerardo's own race car. Designed as a controlled failure component: on belt failure or impact, the cage crumples and absorbs energy before it can snap the supercharger snout or damage the radiator hose. Protection through intentional deformation.</p>
+    <ul class="case-study-highlights">
+      <li>Controlled failure geometry — cage deforms progressively under overload, protecting the B&M snout and surrounding components</li>
+      <li>Holds multiple Micro-V belts (10PK1228) in proper alignment under boost load</li>
+      <li>CNC machined and hand polished aluminum — functional part that also looks the part</li>
+      <li>Bracket arms and mounting hardware machined in-house on the same CNC setup</li>
+      <li>Every weld crack checked. Every component inspected before it went on the car. When your life is on the line, that rigor is not optional.</li>
+    </ul>
+  </div>
+  <div class="photo-grid-2">
+    <div class="photo-cell" style="aspect-ratio:16/10;">
+      <img src="pulley_cage.jpg" alt="CNC polished aluminum pulley cage detail"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">Pulley Cage</div>
+        <div class="photo-cell-name">Polished Aluminum — Crumple Zone Design</div>
+      </div>
+    </div>
+    <div class="photo-cell" style="aspect-ratio:16/10;">
+      <img src="engine_bay.jpg" alt="Full engine bay with B&M roots blower and triple carb hat"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">Engine Bay</div>
+        <div class="photo-cell-name">B&M Roots Blower · Triple Carb Hat</div>
+      </div>
+    </div>
+    <div class="photo-cell" style="aspect-ratio:16/10;">
+      <img src="bm_snout.jpg" alt="B&M supercharger snout and bracket off car"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">B&M Snout</div>
+        <div class="photo-cell-name">Bracket Assembly — Off Car</div>
+      </div>
+    </div>
+    <div class="photo-cell" style="aspect-ratio:16/10;">
+      <img src="pulley_cnc.jpg" alt="CNC machining bracket component in precision vise"/>
+      <div class="photo-cell-overlay"></div>
+      <div class="photo-cell-label">
+        <div class="photo-cell-tag">In Production</div>
+        <div class="photo-cell-name">Bracket Arm — In-House CNC</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -719,16 +945,16 @@ footer::before{
     <div class="exp-meta">Self-Employed &nbsp;·&nbsp; Santa Clarita, CA &nbsp;·&nbsp; 2024 – Present</div>
     <ul class="exp-bullets">
       <li>Managed full vehicle lifecycles from CAD and FEA through CNC manufacturing, fabrication, installation, testing, and tuning</li>
-      <li>Designed suspension and structural components for off-road and performance vehicles — improving strength, articulation, and traction</li>
-      <li>Integrated Nissan electric power steering and boosted powertrain on a 1965 Mustang with GPS-based assist control</li>
-      <li>Developed off-road suspension and traction solutions for a 2000 Toyota 4Runner including custom brackets and geometry tuning</li>
-      <li>Applied 3D scanning, CNC machining, laser engraving, carbon fiber composites, and 3D printing for rapid prototyping</li>
+      <li>Designed EFI adaptation plates with SolidWorks Flow Simulation validation — including a Holley Sniper adaptation for a 1976 Rolls Royce Silver Shadow V8</li>
+      <li>Engineered controlled failure pulley cage for B&M supercharger system — crumple zone absorbs energy on overload without damaging snout or coolant lines</li>
+      <li>Integrated Nissan electric power steering on a 1965 Mustang with GPS-based speed-sensitive assist control, designed for a family member with limited hand strength</li>
+      <li>Applied 3D scanning, CNC machining, flow simulation, carbon fiber composites, and surface lapping for precision-critical prototyping</li>
       <li>Reverse-engineered obsolete components and produced functional replacements and performance upgrades</li>
     </ul>
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- PROJECTS GRID -->
 <section class="section" style="background:var(--dark2);">
   <div class="section-label">// Selected Projects</div>
   <div class="section-title">Built, Not Bought</div>
@@ -759,23 +985,56 @@ footer::before{
     </div>
     <div class="project-card">
       <div class="project-num">03</div>
-      <div class="project-title">1965 Mustang Carbon Fiber Tail Lights — In Progress</div>
-      <div class="project-desc">Designing and manufacturing tail lights for a 1965 Ford Mustang using carbon impregnated filament with carbon fiber overlay. Full mold design, composite layup, and finish quality control for a production-intent automotive lighting component.</div>
+      <div class="project-title">RR Silver Shadow EFI Adaptation</div>
+      <div class="project-desc">Custom CNC machined adapter plate for Holley Sniper 2-barrel EFI on a 1976 Rolls Royce V8 intake. SolidWorks Flow Simulation validated at 159 m/s peak velocity. Surfaces lapped on granite surface plate for airtight seal.</div>
       <div class="project-tags">
-        <span class="project-tag">Carbon Impregnated Filament</span>
-        <span class="project-tag">Carbon Fiber Overlay</span>
-        <span class="project-tag">Mold Design</span>
-        <span class="project-tag">1965 Mustang</span>
+        <span class="project-tag">Flow Simulation</span>
+        <span class="project-tag">CNC Machining</span>
+        <span class="project-tag">Surface Lapping</span>
+        <span class="project-tag">EFI</span>
       </div>
     </div>
     <div class="project-card">
       <div class="project-num">04</div>
+      <div class="project-title">Supercharger Pulley Cage</div>
+      <div class="project-desc">Controlled failure pulley guard for B&M roots supercharger. Crumple zone design absorbs energy on belt failure — protecting the snout and radiator hose. CNC polished aluminum, in-house fabricated, FEA validated. Built for Gerardo's own race car.</div>
+      <div class="project-tags">
+        <span class="project-tag">FEA</span>
+        <span class="project-tag">Crumple Zone</span>
+        <span class="project-tag">CNC Machining</span>
+        <span class="project-tag">Supercharger</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-title">RR Silver Shadow Pulley Guard</div>
+      <div class="project-desc">Custom CNC machined pulley guard for the Rolls Royce Silver Shadow. Controlled failure design — deforms on overload to protect accessory drive components. Machined aluminum, FEA validated, built to the same standard as everything else that goes on a running engine.</div>
+      <div class="project-tags">
+        <span class="project-tag">CNC Machining</span>
+        <span class="project-tag">Crumple Zone</span>
+        <span class="project-tag">FEA</span>
+        <span class="project-tag">RR V8</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">07</div>
+      <div class="project-title">Carbon Fiber Tail Lights — In Progress</div>
+      <div class="project-desc">Designing and manufacturing ASA core composite tail lights with carbon fiber overlay. Full mold design, composite layup, and finish quality control for a production-intent automotive lighting component.</div>
+      <div class="project-tags">
+        <span class="project-tag">Composites</span>
+        <span class="project-tag">Mold Design</span>
+        <span class="project-tag">Carbon Fiber</span>
+        <span class="project-tag">ABS Core</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">08</div>
       <div class="project-title">CNC NFC Business Card</div>
-      <div class="project-desc">Designed and machined a high-end business card with aluminum substrate, carbon fiber face, and embedded NFC chip. Full CAD-to-CAM-to-production workflow — concept, toolpaths, fixturing, machining, and finish work.</div>
+      <div class="project-desc">Machined aluminum body with real carbon fiber face panel and embedded NFC chip. GRZ logo engraved through the carbon. Full CAD-to-CAM-to-production workflow — fixturing, machining, inlay, and finish work. The business card is a machined part.</div>
       <div class="project-tags">
         <span class="project-tag">CNC Machining</span>
         <span class="project-tag">CAM Programming</span>
-        <span class="project-tag">Carbon Fiber</span>
+        <span class="project-tag">Real Carbon Fiber</span>
         <span class="project-tag">NFC</span>
       </div>
     </div>
@@ -793,8 +1052,8 @@ footer::before{
       <ul class="skill-list">
         <li>SolidWorks — Parts, Assemblies, Drawings</li>
         <li>FEA — Stress & Structural Analysis</li>
-        <li>CAM — 3 & 4-Axis Toolpaths · G-code</li>
-        <li>Additive Manufacturing — FDM & Carbon Filament</li>
+        <li>Flow Simulation — CFD Velocity Analysis</li>
+        <li>CAM — 3-axis & 4-axis Toolpaths</li>
         <li>3D Scanning & Reverse Engineering</li>
         <li>3D Printing — Rapid Prototyping</li>
       </ul>
@@ -802,8 +1061,8 @@ footer::before{
     <div class="skill-group">
       <div class="skill-group-title">Fabrication & Manufacturing</div>
       <ul class="skill-list">
-        <li>CNC Machining — 3 & 4-Axis, Fixturing & G-code</li>
-        <li>Additive Manufacturing — FDM & Carbon Filament</li>
+        <li>CNC Machining — Fixturing & G-code</li>
+        <li>Surface Lapping — Precision Flatness</li>
         <li>Carbon Fiber & Composite Layup</li>
         <li>Body Panel Welding & Structural Work</li>
         <li>Laser Engraving & Part Marking</li>
@@ -813,9 +1072,10 @@ footer::before{
     <div class="skill-group">
       <div class="skill-group-title">Vehicle Engineering</div>
       <ul class="skill-list">
-        <li>Suspension Design & Off-Road Dev.</li>
-        <li>Boosted Powertrain Tuning</li>
+        <li>EFI Adaptation & Intake Design</li>
+        <li>Supercharger System Integration</li>
         <li>Electric Power Steering Integration</li>
+        <li>Suspension Design & Off-Road Dev.</li>
         <li>Vehicle Dynamics & Traction Optimization</li>
         <li>Performance Parts Development</li>
       </ul>
@@ -830,44 +1090,6 @@ footer::before{
         <li>Cross-functional Team Collaboration</li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- WIP SECTION -->
-<section class="section" style="background:var(--dark2);">
-  <div class="section-label">// Work In Progress · Coming Soon</div>
-  <div class="section-title">On The Bench</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a1a1a;border:1px solid #1a1a1a;">
-
-    <div style="background:var(--dark);position:relative;overflow:hidden;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;">
-        <div style="position:relative;height:260px;overflow:hidden;">
-          <img src="taillight1.jpg" alt="Carbon fiber tail light layup" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"/>
-        </div>
-        <div style="position:relative;height:260px;overflow:hidden;">
-          <img src="taillight2.jpg" alt="Carbon fiber tail light weave" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"/>
-        </div>
-      </div>
-      <div style="position:absolute;top:1rem;right:1rem;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#b87333;background:rgba(8,8,8,0.7);padding:4px 10px;border:1px solid #7a4a1a;">IN PROGRESS</div>
-      <div style="padding:1.5rem 2rem 2rem;">
-        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">Composites · Carbon Fiber Overlay</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--text);letter-spacing:0.05em;margin-bottom:6px;">1965 Mustang Carbon Fiber Tail Lights</div>
-        <div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:1rem;">Tail lights for a 1965 Ford Mustang using carbon impregnated filament with carbon fiber overlay. Full mold design, composite layup, and finish quality control for a production-intent automotive lighting component.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;">
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#555;letter-spacing:0.06em;">Carbon Impregnated Filament</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#555;letter-spacing:0.06em;">Carbon Fiber Overlay</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#555;letter-spacing:0.06em;">Mold Design</span>
-          <span style="font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;background:var(--dark4);color:#555;letter-spacing:0.06em;">1965 Mustang</span>
-        </div>
-      </div>
-    </div>
-
-    <div style="background:var(--dark2);display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem;">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:8px;">More Projects Coming</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);letter-spacing:0.05em;margin-bottom:1rem;line-height:1.1;">Portfolio of CAD Models, Simulations & Completed Projects Available Upon Request</div>
-      <div style="font-size:13px;font-weight:300;color:var(--muted);line-height:1.6;">Active design engineering projects ongoing. SolidWorks models, FEA simulations, CNC programs, and full project documentation available for review.</div>
-    </div>
-
   </div>
 </section>
 
