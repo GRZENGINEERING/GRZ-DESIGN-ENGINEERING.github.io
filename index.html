@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Gerardo Ruiz Zendejas — Design Engineer</title>
+<title>Gerardo Ruiz Zendejas | Design Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -54,11 +54,11 @@ section,header,footer{position:relative;z-index:1;}
 
 /* HERO */
 header{
-  min-height:100vh;
+  min-height:auto;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding:4rem 6vw 3rem;
+  padding:2.5rem 6vw 2rem;
   border-bottom:1px solid var(--copper-dark);
   position:relative;
   overflow:hidden;
@@ -101,7 +101,7 @@ header::before{
   letter-spacing:0.15em;
   text-transform:uppercase;
   color:var(--muted);
-  margin-bottom:2.5rem;
+  margin-bottom:1.5rem;
   opacity:0;
   animation:fadeUp 0.7s ease forwards 0.5s;
 }
@@ -109,7 +109,7 @@ header::before{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  margin-bottom:3rem;
+  margin-bottom:1.75rem;
   opacity:0;
   animation:fadeUp 0.7s ease forwards 0.65s;
 }
@@ -627,6 +627,15 @@ footer::before{
   .photo-grid-3{grid-template-columns:1fr;}
   .case-study-stats{gap:1.5rem;}
 }
+
+/* HIGHLIGHTS */
+html{scroll-behavior:smooth;}
+.hl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#111;position:relative;z-index:1;}
+.hl-cell{position:relative;overflow:hidden;aspect-ratio:4/5;display:block;text-decoration:none;}
+.hl-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;}
+.hl-cell:hover img{transform:scale(1.05);}
+.hl-sub{font-size:12px;font-weight:300;color:#999;margin-top:2px;}
+@media(max-width:900px){.hl-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
@@ -659,9 +668,119 @@ footer::before{
 
 <div class="copper-line"></div>
 
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-val">2.5</div>
+    <div class="stat-label">Years at<br/>Honda Racing Corp</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">ENG</div>
+    <div class="stat-label">Engine<br/>Development</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">4</div>
+    <div class="stat-label">Axis CNC<br/>Machining</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val">3</div>
+    <div class="stat-label">Associate<br/>Degrees</div>
+  </div>
+</div>
+
+<div class="copper-line"></div>
+
+<!-- PROJECT HIGHLIGHTS -->
+<section class="section" style="padding-top:4rem;padding-bottom:2rem;">
+  <div class="section-label">// Project Highlights</div>
+  <div class="section-title">Concept. Design. Validate. Build.</div>
+</section>
+<div class="hl-grid">
+  <a class="hl-cell" href="#mustang">
+    <img src="mustang.jpeg" alt="1965 Ford Mustang" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Project 01</div>
+      <div class="photo-cell-name">1965 Ford Mustang</div>
+      <div class="hl-sub">Supercharged · Custom EPS</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#rr-silver-shadow">
+    <img src="rr_heattint.jpg" alt="RR Silver Shadow EFI" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Project 02</div>
+      <div class="photo-cell-name">RR Silver Shadow EFI</div>
+      <div class="hl-sub">Flow Sim Validated Adapter</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#pulley-cage">
+    <img src="engine_bay.jpg" alt="Supercharger Pulley Cage" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Project 03</div>
+      <div class="photo-cell-name">Supercharger Pulley Cage</div>
+      <div class="hl-sub">Crumple Zone Design</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#toyota-4runner">
+    <img src="4runner.jpeg" alt="2000 Toyota 4Runner" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Project 04</div>
+      <div class="photo-cell-name">2000 Toyota 4Runner</div>
+      <div class="hl-sub">Off-Road Suspension</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#more-builds">
+    <img src="fab2.jpg" alt="GRZ Digital Business Card" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">CNC · NFC</div>
+      <div class="photo-cell-name">GRZ Digital Business Card</div>
+      <div class="hl-sub">Aluminum + Real Carbon</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#more-builds">
+    <img src="fab1.jpg" alt="GRZ Bracket Assembly" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Suspension</div>
+      <div class="photo-cell-name">GRZ Bracket Assembly</div>
+      <div class="hl-sub">Custom Fabricated</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#more-builds">
+    <img src="headlights.jpg" alt="Projector Headlights" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Lighting</div>
+      <div class="photo-cell-name">Projector Headlights</div>
+      <div class="hl-sub">4Runner Upgrade</div>
+    </div>
+  </a>
+  <a class="hl-cell" href="#more-builds">
+    <img src="taillight_cf.jpg" alt="Carbon Fiber Tail Lights" loading="lazy"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Composites</div>
+      <div class="photo-cell-name">Carbon Fiber Tail Lights</div>
+      <div class="hl-sub">In Progress</div>
+    </div>
+  </a>
+</div>
+
+<div class="copper-line"></div>
+
+<!-- ALL PROJECTS -->
+<section class="section" style="padding-top:4rem;padding-bottom:2rem;">
+  <div class="section-label">// Full Project Breakdowns</div>
+  <div class="section-title">The Work</div>
+</section>
+
 <!-- MUSTANG HERO PHOTO -->
-<div style="position:relative;width:100%;height:70vh;overflow:hidden;z-index:1;">
-  <img src="mustang.jpeg" alt="1965 Ford Mustang — GRZ Engineering Build"
+<div id="mustang" style="position:relative;width:100%;height:70vh;overflow:hidden;z-index:1;">
+  <img src="mustang.jpeg" alt="1965 Ford Mustang, GRZ Engineering Build"
     style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;"/>
   <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,0.3) 0%,transparent 30%,transparent 60%,rgba(8,8,8,0.95) 100%);"></div>
   <div style="position:absolute;bottom:2.5rem;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
@@ -689,88 +808,10 @@ footer::before{
 
 <div class="copper-line"></div>
 
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat">
-    <div class="stat-val">2.5</div>
-    <div class="stat-label">Years at<br/>Honda Racing Corp</div>
-  </div>
-  <div class="stat">
-    <div class="stat-val">ENG</div>
-    <div class="stat-label">Engine<br/>Development</div>
-  </div>
-  <div class="stat">
-    <div class="stat-val">4</div>
-    <div class="stat-label">Axis CNC<br/>Machining</div>
-  </div>
-  <div class="stat">
-    <div class="stat-val">3</div>
-    <div class="stat-label">Associate<br/>Degrees</div>
-  </div>
-</div>
-
-<div class="copper-line"></div>
-
-<!-- FABRICATION GALLERY -->
-<section class="section" style="padding-top:4rem;padding-bottom:0;">
-  <div class="section-label">// Fabrication Work</div>
-  <div class="section-title">Made By Hand</div>
-</section>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111;position:relative;z-index:1;">
-  <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
-    <img src="fab1.jpg" alt="GRZ branded orange suspension bracket on carbon fiber"
-      style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;"/>
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);pointer-events:none;"></div>
-    <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">Suspension Component</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">GRZ Branded Bracket Assembly</div>
-      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">Powder coated · Rod end joints · Custom designed & fabricated</div>
-    </div>
-  </div>
-  <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
-    <img src="fab2.jpg" alt="CNC machined aluminum billet bracket on carbon fiber"
-      style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;"/>
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);pointer-events:none;"></div>
-    <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
-      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">CNC Machined</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">Billet Aluminum Bracket</div>
-      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">GRZ logo engraved · 3-axis CNC · CAD to production</div>
-    </div>
-  </div>
-</div>
-<div style="position:relative;width:100%;height:60vh;overflow:hidden;z-index:1;">
-  <img src="4runner.jpeg" alt="2000 Toyota 4Runner — GRZ Engineering Off-Road Build"
-    style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;"/>
-  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,0.2) 0%,transparent 30%,transparent 55%,rgba(8,8,8,0.95) 100%);"></div>
-  <div style="position:absolute;bottom:2.5rem;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
-    <div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">// Project 02</div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,52px);color:#fff;letter-spacing:0.04em;line-height:1;">2000 Toyota 4Runner</div>
-      <div style="font-size:14px;font-weight:300;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Off-Road Suspension · Custom Bumper · Geometry Tuning · Custom Lighting</div>
-    </div>
-    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
-      <div style="text-align:center;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">4WD</div>
-        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">OFF-ROAD BUILT</div>
-      </div>
-      <div style="text-align:center;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">EPS</div>
-        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">SUSPENSION DESIGN</div>
-      </div>
-      <div style="text-align:center;">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">CNC</div>
-        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">CUSTOM BRACKETS</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="copper-line"></div>
-
 <!-- ===== NEW: RR SILVER SHADOW CASE STUDY ===== -->
-<div class="case-study">
+<div class="case-study" id="rr-silver-shadow">
   <div class="case-study-header">
-    <div class="case-study-meta">// Project 03 · EFI Adaptation</div>
+    <div class="case-study-meta">// Project 02 · EFI Adaptation</div>
     <div class="case-study-title">1976 Rolls Royce Silver Shadow</div>
     <div class="case-study-sub">Dynamic EFI Adaptation Plate · Holley Sniper 2-Barrel · SolidWorks Flow Sim Validated</div>
     <div class="case-study-stats">
@@ -793,18 +834,18 @@ footer::before{
     <ul class="case-study-highlights">
       <li>Full SolidWorks Flow Simulation validated at iteration 57, mapping velocity trajectories up to 159 m/s through the adaptation geometry</li>
       <li>Two plates machined: prototype run followed by final production piece</li>
-      <li>Mating surfaces lapped on a granite surface plate for flatness and positive seal — no gasket distortion</li>
+      <li>Mating surfaces lapped on a granite surface plate for flatness and positive seal, no gasket distortion</li>
       <li>Holley Sniper 2-barrel EFI mounted and operational on the RR V8 intake</li>
-      <li>Every component inspected before installation — parts that go on running engines get treated accordingly</li>
+      <li>Every component inspected before installation, parts that go on running engines get treated accordingly</li>
     </ul>
   </div>
   <div class="photo-grid-3">
     <div class="photo-cell">
-      <img src="rr_flowsim.jpg" alt="SolidWorks Flow Simulation — RR Sniper Adaptation velocity analysis"/>
+      <img src="rr_flowsim.png" alt="SolidWorks Flow Simulation, RR Sniper Adaptation velocity analysis"/>
       <div class="photo-cell-overlay"></div>
       <div class="photo-cell-label">
         <div class="photo-cell-tag">Flow Simulation</div>
-        <div class="photo-cell-name">CFD — 159 m/s Peak</div>
+        <div class="photo-cell-name">CFD, 159 m/s Peak</div>
       </div>
     </div>
     <div class="photo-cell">
@@ -836,7 +877,7 @@ footer::before{
       <div class="photo-cell-overlay"></div>
       <div class="photo-cell-label">
         <div class="photo-cell-tag">Finished Part</div>
-        <div class="photo-cell-name">Heat Tint — Beauty Shot</div>
+        <div class="photo-cell-name">Heat Tint, Beauty Shot</div>
       </div>
     </div>
     <div class="photo-cell">
@@ -853,9 +894,9 @@ footer::before{
 <div class="copper-line"></div>
 
 <!-- ===== NEW: PULLEY CAGE CASE STUDY ===== -->
-<div class="case-study">
+<div class="case-study" id="pulley-cage">
   <div class="case-study-header">
-    <div class="case-study-meta">// Project 04 · Supercharger System</div>
+    <div class="case-study-meta">// Project 03 · Supercharger System</div>
     <div class="case-study-title">Supercharger Pulley Cage</div>
     <div class="case-study-sub">B&M Roots Blower · Crumple Zone Design · CNC Polished Aluminum · Race Car</div>
     <div class="case-study-stats">
@@ -876,11 +917,10 @@ footer::before{
   <div class="case-study-body">
     <p class="case-study-desc">CNC machined polished aluminum pulley cage for the B&M roots supercharger on Gerardo's own race car. Designed as a controlled failure component: on belt failure or impact, the cage crumples and absorbs energy before it can snap the supercharger snout or damage the radiator hose. Protection through intentional deformation.</p>
     <ul class="case-study-highlights">
-      <li>Controlled failure geometry — cage deforms progressively under overload, protecting the B&M snout and surrounding components</li>
+      <li>Controlled failure geometry, cage deforms progressively under overload, protecting the B&M snout and surrounding components</li>
       <li>Holds multiple Micro-V belts (10PK1228) in proper alignment under boost load</li>
-      <li>CNC machined and hand polished aluminum — functional part that also looks the part</li>
+      <li>CNC machined and hand polished aluminum, functional part that also looks the part</li>
       <li>Bracket arms and mounting hardware machined in-house on the same CNC setup</li>
-      <li>Every weld crack checked. Every component inspected before it went on the car. When your life is on the line, that rigor is not optional.</li>
     </ul>
   </div>
   <div class="photo-grid-2">
@@ -889,7 +929,7 @@ footer::before{
       <div class="photo-cell-overlay"></div>
       <div class="photo-cell-label">
         <div class="photo-cell-tag">Pulley Cage</div>
-        <div class="photo-cell-name">Polished Aluminum — Crumple Zone Design</div>
+        <div class="photo-cell-name">Polished Aluminum, Crumple Zone Design</div>
       </div>
     </div>
     <div class="photo-cell" style="aspect-ratio:16/10;">
@@ -905,7 +945,7 @@ footer::before{
       <div class="photo-cell-overlay"></div>
       <div class="photo-cell-label">
         <div class="photo-cell-tag">B&M Snout</div>
-        <div class="photo-cell-name">Bracket Assembly — Off Car</div>
+        <div class="photo-cell-name">Bracket Assembly, Off Car</div>
       </div>
     </div>
     <div class="photo-cell" style="aspect-ratio:16/10;">
@@ -913,12 +953,97 @@ footer::before{
       <div class="photo-cell-overlay"></div>
       <div class="photo-cell-label">
         <div class="photo-cell-tag">In Production</div>
-        <div class="photo-cell-name">Bracket Arm — In-House CNC</div>
+        <div class="photo-cell-name">Bracket Arm, In-House CNC</div>
       </div>
     </div>
   </div>
 </div>
 
+<div class="copper-line"></div>
+
+<!-- 4RUNNER -->
+<div id="toyota-4runner" style="position:relative;width:100%;height:60vh;overflow:hidden;z-index:1;">
+  <img src="4runner.jpeg" alt="2000 Toyota 4Runner, GRZ Engineering Off-Road Build"
+    style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;"/>
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,0.2) 0%,transparent 30%,transparent 55%,rgba(8,8,8,0.95) 100%);"></div>
+  <div style="position:absolute;bottom:2.5rem;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--copper);text-transform:uppercase;margin-bottom:6px;">// Project 04</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,52px);color:#fff;letter-spacing:0.04em;line-height:1;">2000 Toyota 4Runner</div>
+      <div style="font-size:14px;font-weight:300;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;">Off-Road Suspension · Custom Bumper · Geometry Tuning · Custom Lighting</div>
+    </div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">4WD</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">OFF-ROAD BUILT</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">EPS</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">SUSPENSION DESIGN</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--copper);line-height:1;">CNC</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#666;letter-spacing:0.08em;">CUSTOM BRACKETS</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="copper-line"></div>
+
+<!-- MORE BUILDS -->
+<section class="section" id="more-builds" style="padding-top:4rem;padding-bottom:0;">
+  <div class="section-label">// Project 05 · Fabrication & Composites</div>
+  <div class="section-title">More Builds</div>
+</section>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111;position:relative;z-index:1;">
+  <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
+    <img src="fab1.jpg" alt="GRZ branded orange suspension bracket on carbon fiber"
+      style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">Suspension Component</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">GRZ Branded Bracket Assembly</div>
+      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">Powder coated · Rod end joints · Custom designed & fabricated</div>
+    </div>
+  </div>
+  <div style="position:relative;overflow:hidden;aspect-ratio:4/3;">
+    <img src="fab2.jpg" alt="GRZ digital business card, CNC machined aluminum with real carbon fiber face"
+      style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 50%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:1.5rem;left:1.5rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--copper);text-transform:uppercase;margin-bottom:4px;">CNC Machined · NFC</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:0.05em;">GRZ Digital Business Card</div>
+      <div style="font-size:13px;font-weight:300;color:#888;margin-top:2px;">Billet aluminum · Real carbon fiber face · Embedded NFC chip</div>
+    </div>
+  </div>
+</div>
+<div class="photo-grid-3" style="position:relative;z-index:1;">
+  <div class="photo-cell">
+    <img src="headlights.jpg" alt="Custom projector headlights for the 2000 Toyota 4Runner"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Lighting · 4Runner</div>
+      <div class="photo-cell-name">Custom Projector Headlights</div>
+    </div>
+  </div>
+  <div class="photo-cell">
+    <img src="taillight_cf.jpg" alt="Carbon fiber tail light housing"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Composites · In Progress</div>
+      <div class="photo-cell-name">Carbon Fiber Tail Lights</div>
+    </div>
+  </div>
+  <div class="photo-cell">
+    <img src="taillight_layup.jpg" alt="Carbon fiber layup over ASA core tail light"/>
+    <div class="photo-cell-overlay"></div>
+    <div class="photo-cell-label">
+      <div class="photo-cell-tag">Composites · Layup</div>
+      <div class="photo-cell-name">ASA Core + Carbon Overlay</div>
+    </div>
+  </div>
+</div>
 <div class="copper-line"></div>
 
 <!-- EXPERIENCE -->
@@ -935,20 +1060,22 @@ footer::before{
       <li>Assisted with design validation, assembly, and testing of performance parts under competitive engineering standards</li>
       <li>Created standardized work instructions that improved workflow efficiency across the team</li>
       <li>Developed technical documentation to bridge the gap between hands-on experience and engineering teams</li>
-      <li>Provided practical feedback on iterative development cycles — translating real-world behavior into engineering data</li>
+      <li>Provided practical feedback on iterative development cycles, translating real-world behavior into engineering data</li>
     </ul>
   </div>
 
   <div class="exp-card">
     <div class="exp-company">GRZ Engineering</div>
     <div class="exp-role">Founder / Lead Design Engineer</div>
-    <div class="exp-meta">Self-Employed &nbsp;·&nbsp; Santa Clarita, CA &nbsp;·&nbsp; 2024 – Present</div>
+    <div class="exp-meta">Self-Employed &nbsp;·&nbsp; Santa Clarita, CA &nbsp;·&nbsp; 2024 to Present</div>
     <ul class="exp-bullets">
       <li>Managed full vehicle lifecycles from CAD and FEA through CNC manufacturing, fabrication, installation, testing, and tuning</li>
-      <li>Designed EFI adaptation plates with SolidWorks Flow Simulation validation — including a Holley Sniper adaptation for a 1976 Rolls Royce Silver Shadow V8</li>
-      <li>Engineered controlled failure pulley cage for B&M supercharger system — crumple zone absorbs energy on overload without damaging snout or coolant lines</li>
-      <li>Integrated Nissan electric power steering on a 1965 Mustang with GPS-based speed-sensitive assist control, designed for a family member with limited hand strength</li>
-      <li>Applied 3D scanning, CNC machining, flow simulation, carbon fiber composites, and surface lapping for precision-critical prototyping</li>
+      <li>Designed suspension and structural components for off-road and performance vehicles, improving strength, articulation, and traction</li>
+      <li>Integrated Nissan electric power steering and boosted powertrain on a 1965 Mustang with GPS-based assist control</li>
+      <li>Developed off-road suspension and traction solutions for a 2000 Toyota 4Runner including custom brackets and geometry tuning</li>
+      <li>Designed EFI adaptation plates with SolidWorks Flow Simulation validation, including a Holley Sniper adaptation for a 1976 Rolls Royce Silver Shadow V8</li>
+      <li>Engineered controlled failure pulley cage for B&M supercharger system. Crumple zone absorbs energy on overload without damaging snout or coolant lines</li>
+      <li>Applied 3D scanning, CNC machining, laser engraving, carbon fiber composites, 3D printing, flow simulation, and surface lapping for rapid prototyping</li>
       <li>Reverse-engineered obsolete components and produced functional replacements and performance upgrades</li>
     </ul>
   </div>
@@ -962,7 +1089,7 @@ footer::before{
   <div class="projects-grid">
     <div class="project-card">
       <div class="project-num">01</div>
-      <div class="project-title">1965 Ford Mustang — Full Build</div>
+      <div class="project-title">1965 Ford Mustang, Full Build</div>
       <div class="project-desc">Frame-up restoration with 347ci stroker, 174 Whipple supercharger, Holley Sniper EFI, T4 Shelby transmission. Designed and fabricated a custom GPS-assisted electric power steering system from scratch. Trans-Am style engine bay structural reinforcement.</div>
       <div class="project-tags">
         <span class="project-tag">Powertrain</span>
@@ -974,7 +1101,7 @@ footer::before{
     </div>
     <div class="project-card">
       <div class="project-num">02</div>
-      <div class="project-title">2000 Toyota 4Runner — Off-Road</div>
+      <div class="project-title">2000 Toyota 4Runner, Off-Road</div>
       <div class="project-desc">Full off-road suspension design, traction optimization, custom brackets and mounts, geometry tuning. Designed and installed custom off-road headlight modifications for improved visibility and durability in extreme terrain.</div>
       <div class="project-tags">
         <span class="project-tag">Suspension Design</span>
@@ -997,7 +1124,7 @@ footer::before{
     <div class="project-card">
       <div class="project-num">04</div>
       <div class="project-title">Supercharger Pulley Cage</div>
-      <div class="project-desc">Controlled failure pulley guard for B&M roots supercharger. Crumple zone design absorbs energy on belt failure — protecting the snout and radiator hose. CNC polished aluminum, in-house fabricated, FEA validated. Built for Gerardo's own race car.</div>
+      <div class="project-desc">Controlled failure pulley guard for B&M roots supercharger. Crumple zone design absorbs energy on belt failure, protecting the snout and radiator hose. CNC polished aluminum, in-house fabricated, FEA validated. Built for Gerardo's own race car.</div>
       <div class="project-tags">
         <span class="project-tag">FEA</span>
         <span class="project-tag">Crumple Zone</span>
@@ -1008,7 +1135,7 @@ footer::before{
     <div class="project-card">
       <div class="project-num">05</div>
       <div class="project-title">RR Silver Shadow Pulley Guard</div>
-      <div class="project-desc">Custom CNC machined pulley guard for the Rolls Royce Silver Shadow. Controlled failure design — deforms on overload to protect accessory drive components. Machined aluminum, FEA validated, built to the same standard as everything else that goes on a running engine.</div>
+      <div class="project-desc">Custom CNC machined pulley guard for the Rolls Royce Silver Shadow. Controlled failure design, deforms on overload to protect accessory drive components. Machined aluminum, FEA validated, built to the same standard as everything else that goes on a running engine.</div>
       <div class="project-tags">
         <span class="project-tag">CNC Machining</span>
         <span class="project-tag">Crumple Zone</span>
@@ -1018,7 +1145,7 @@ footer::before{
     </div>
     <div class="project-card">
       <div class="project-num">07</div>
-      <div class="project-title">Carbon Fiber Tail Lights — In Progress</div>
+      <div class="project-title">Carbon Fiber Tail Lights, In Progress</div>
       <div class="project-desc">Designing and manufacturing ASA core composite tail lights with carbon fiber overlay. Full mold design, composite layup, and finish quality control for a production-intent automotive lighting component.</div>
       <div class="project-tags">
         <span class="project-tag">Composites</span>
@@ -1030,7 +1157,7 @@ footer::before{
     <div class="project-card">
       <div class="project-num">08</div>
       <div class="project-title">CNC NFC Business Card</div>
-      <div class="project-desc">Machined aluminum body with real carbon fiber face panel and embedded NFC chip. GRZ logo engraved through the carbon. Full CAD-to-CAM-to-production workflow — fixturing, machining, inlay, and finish work. The business card is a machined part.</div>
+      <div class="project-desc">Designed and machined a high-end business card with aluminum substrate, real carbon fiber face, and embedded NFC chip. Full CAD-to-CAM-to-production workflow: concept, toolpaths, fixturing, machining, and finish work.</div>
       <div class="project-tags">
         <span class="project-tag">CNC Machining</span>
         <span class="project-tag">CAM Programming</span>
@@ -1050,19 +1177,19 @@ footer::before{
     <div class="skill-group">
       <div class="skill-group-title">CAD / CAM / Simulation</div>
       <ul class="skill-list">
-        <li>SolidWorks — Parts, Assemblies, Drawings</li>
-        <li>FEA — Stress & Structural Analysis</li>
-        <li>Flow Simulation — CFD Velocity Analysis</li>
-        <li>CAM — 3-axis & 4-axis Toolpaths</li>
+        <li>SolidWorks, Parts, Assemblies, Drawings</li>
+        <li>FEA, Stress & Structural Analysis</li>
+        <li>Flow Simulation, CFD Velocity Analysis</li>
+        <li>CAM, 3-axis & 4-axis Toolpaths</li>
         <li>3D Scanning & Reverse Engineering</li>
-        <li>3D Printing — Rapid Prototyping</li>
+        <li>3D Printing, Rapid Prototyping</li>
       </ul>
     </div>
     <div class="skill-group">
       <div class="skill-group-title">Fabrication & Manufacturing</div>
       <ul class="skill-list">
-        <li>CNC Machining — Fixturing & G-code</li>
-        <li>Surface Lapping — Precision Flatness</li>
+        <li>CNC Machining, Fixturing & G-code</li>
+        <li>Surface Lapping, Precision Flatness</li>
         <li>Carbon Fiber & Composite Layup</li>
         <li>Body Panel Welding & Structural Work</li>
         <li>Laser Engraving & Part Marking</li>
@@ -1077,6 +1204,7 @@ footer::before{
         <li>Electric Power Steering Integration</li>
         <li>Suspension Design & Off-Road Dev.</li>
         <li>Vehicle Dynamics & Traction Optimization</li>
+        <li>Boosted Powertrain Tuning</li>
         <li>Performance Parts Development</li>
       </ul>
     </div>
@@ -1100,7 +1228,7 @@ footer::before{
 
   <div class="edu-card">
     <div>
-      <div class="edu-degree">Associate of Science — Business Administration</div>
+      <div class="edu-degree">Associate of Science, Business Administration</div>
       <div class="edu-field">Concentrations in Accounting &nbsp;·&nbsp; Economics</div>
       <div class="edu-school" style="margin-top:8px;">Santa Clarita, CA</div>
     </div>
